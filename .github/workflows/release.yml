@@ -1,0 +1,112 @@
+name: Release
+
+# Pushing a tag like v1.2 builds the app, publishes it as a GitHub release
+# and, if the TAP_GITHUB_TOKEN secret is set, updates the Homebrew cask in
+# So-Cool/homebrew-tap.
+# The version and the build number are those of the project:
+# the tag must match the version.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: macos-15
+    env:
+      TAP_GITHUB_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+
+      - name: Read the version and the build number from the project
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SETTINGS=$(xcodebuild -showBuildSettings -project "CPUtil.xcodeproj" -scheme "CPUtil" -configuration Release 2> /dev/null)
+          VERSION=$(echo "$SETTINGS" | awk -F ' = ' '$1 ~ /^ *MARKETING_VERSION$/ {print $2; exit}')
+          BUILD=$(echo "$SETTINGS" | awk -F ' = ' '$1 ~ /^ *CURRENT_PROJECT_VERSION$/ {print $2; exit}')
+          echo "Version $VERSION, build $BUILD"
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME does not match the version of the project ($VERSION)."
+            exit 1
+          fi
+          # The build number must go up from release to release (unless the
+          # workflow is re-run, when the latest release is this one).
+          LATEST_TAG=$(gh release view --json tagName --jq .tagName 2> /dev/null || true)
+          if [ -n "$LATEST_TAG" ] && [ "$LATEST_TAG" != "$GITHUB_REF_NAME" ]; then
+            gh release download "$LATEST_TAG" --pattern "CPUtil-*.zip" --output latest.zip
+            LATEST_BUILD=$(unzip -p latest.zip "CPUtil.app/Contents/Info.plist" | plutil -extract CFBundleVersion raw -)
+            rm latest.zip
+            if [ "$BUILD" -le "$LATEST_BUILD" ]; then
+              echo "::error::The build number ($BUILD) must be greater than that of $LATEST_TAG ($LATEST_BUILD)."
+              exit 1
+            fi
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+
+      - name: Test CPUtilKit
+        run: swift test --package-path Packages/CPUtilKit
+
+      # A universal build, ad-hoc signed (there is no Developer ID).
+      - name: Build the app
+        run: |
+          xcodebuild build \
+            -project "CPUtil.xcodeproj" \
+            -scheme "CPUtil" \
+            -configuration Release \
+            -destination "generic/platform=macOS" \
+            -derivedDataPath build \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO
+          codesign --verify --deep --strict "build/Build/Products/Release/CPUtil.app"
+          INFO="build/Build/Products/Release/CPUtil.app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleShortVersionString raw "$INFO")" = "$VERSION"
+          test "$(plutil -extract CFBundleVersion raw "$INFO")" = "$BUILD"
+
+      - name: Package the app
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent "build/Build/Products/Release/CPUtil.app" "CPUtil-$VERSION.zip"
+          echo "SHA256=$(shasum -a 256 "CPUtil-$VERSION.zip" | cut -d ' ' -f 1)" >> "$GITHUB_ENV"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # When the workflow is re-run, the release exists: replace its zip.
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "CPUtil-$VERSION.zip" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "CPUtil-$VERSION.zip" \
+              --title "CPUtil $VERSION" \
+              --generate-notes \
+              --notes "The app is not notarized: see \"Installation\" in the README to open it the first time."
+          fi
+          curl -fsSL -o downloaded.zip "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/CPUtil-$VERSION.zip"
+          test "$(shasum -a 256 downloaded.zip | cut -d ' ' -f 1)" = "$SHA256"
+          rm downloaded.zip
+
+      - name: Update the Homebrew cask
+        if: env.TAP_GITHUB_TOKEN != ''
+        run: |
+          git clone "https://x-access-token:${TAP_GITHUB_TOKEN}@github.com/So-Cool/homebrew-tap.git" tap
+          cd tap
+          sed -i '' -E \
+            -e "s/^  version \".*\"/  version \"$VERSION\"/" \
+            -e "s/^  sha256 \".*\"/  sha256 \"$SHA256\"/" \
+            Casks/cputil.rb
+          grep -q "^  version \"$VERSION\"$" Casks/cputil.rb
+          grep -q "^  sha256 \"$SHA256\"$" Casks/cputil.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Nothing to commit when the workflow is re-run with the same zip.
+          if ! git diff --quiet; then
+            git commit -am "Update cputil to $VERSION"
+            git push
+          fi

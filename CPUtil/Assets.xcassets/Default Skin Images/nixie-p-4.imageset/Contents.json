@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "idiom" : "universal",
+      "filename" : "nixie-p-4.png"
+    }
+  ],
+  "info" : {
+    "version" : 1,
+    "author" : "Kacper"
+  }
+}

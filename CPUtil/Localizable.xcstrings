@@ -1,0 +1,435 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@: %@" : {
+      "comment" : "Accessibility label of a menu bar item: the name of what it shows, then the load.\nWhy a skin cannot be imported: the file name, then the reason.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%lld°" : {
+      "comment" : "A temperature in degrees Celsius, as shown in the indicators."
+    },
+    "About CPUtil" : {
+      "comment" : "Main menu item."
+    },
+    "Above All Other Windows" : {
+
+    },
+    "All Processors" : {
+
+    },
+    "Also When a Window Fills the Screen" : {
+
+    },
+    "Also in Low Power Mode. Sampling always stops while the displays are asleep or the screen is locked." : {
+
+    },
+    "As the Skin Prefers" : {
+
+    },
+    "Automatic" : {
+
+    },
+    "Average Over" : {
+
+    },
+    "Averaging smooths out short spikes. A minimum time per image stops the skin from flickering when the load hovers between two images. Sampling less often also uses less energy." : {
+
+    },
+    "Behind All Other Windows" : {
+
+    },
+    "Blend Continuously" : {
+
+    },
+    "Bottom Left" : {
+
+    },
+    "Bottom Right" : {
+
+    },
+    "Bring All to Front" : {
+      "comment" : "Main menu item."
+    },
+    "Built in" : {
+
+    },
+    "CPU Temperature" : {
+      "comment" : "Name of the global CPU temperature (in menus)."
+    },
+    "CPU Usage" : {
+      "comment" : "Name of the global CPU usage (in menus)."
+    },
+    "CPUtil" : {
+      "comment" : "Accessibility label of the indicator window."
+    },
+    "CPUtil Settings: %@" : {
+      "comment" : "Settings window title; the argument is the pane title."
+    },
+    "CPUtil keeps running when the Dock icon and the menu bar items are hidden. Quit it here." : {
+
+    },
+    "CPUtil must be allowed to run at login in System Settings." : {
+
+    },
+    "CPUtil shows how busy (or how hot) your Mac is with an animated skin, in a floating window, in the menu bar and in the Dock. Choose where in the settings. The settings are saved in %@, and you can add skins in %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "CPUtil shows how busy (or how hot) your Mac is with an animated skin, in a floating window, in the menu bar and in the Dock. Choose where in the settings. The settings are saved in %1$@, and you can add skins in %2$@."
+          }
+        }
+      }
+    },
+    "Clicks go through to the windows below. Only a locked window can ignore clicks." : {
+
+    },
+    "Close" : {
+      "comment" : "Main menu item."
+    },
+    "Columns" : {
+
+    },
+    "Config File" : {
+
+    },
+    "Copy" : {
+      "comment" : "Main menu item."
+    },
+    "Cross-Fade" : {
+
+    },
+    "Cut" : {
+      "comment" : "Main menu item."
+    },
+    "Disabling the shadow uses a bit less energy." : {
+
+    },
+    "Dock" : {
+      "comment" : "Settings pane title."
+    },
+    "Down" : {
+
+    },
+    "E" : {
+      "comment" : "Short name of the efficiency cores of the CPU (shown next to their load)."
+    },
+    "Each Processor" : {
+
+    },
+    "Each screen remembers where its window is, for each skin and size. A window stays on its screen." : {
+
+    },
+    "Edit" : {
+      "comment" : "Main menu title."
+    },
+    "Efficiency Cores" : {
+      "comment" : "Name of the efficiency cores of the CPU."
+    },
+    "Efficiency and Performance Cores" : {
+
+    },
+    "Every Screen" : {
+
+    },
+    "Export…" : {
+
+    },
+    "Fade When the Pointer Is Over the Window" : {
+
+    },
+    "First Image At" : {
+
+    },
+    "For instance when watching a video in full screen." : {
+
+    },
+    "General" : {
+      "comment" : "Settings pane title."
+    },
+    "Hide CPUtil" : {
+      "comment" : "Main menu item."
+    },
+    "Hide Others" : {
+      "comment" : "Main menu item."
+    },
+    "Hide When an App Is in Full Screen" : {
+
+    },
+    "Hottest Core Now" : {
+
+    },
+    "Ignore Clicks" : {
+
+    },
+    "Image Changes" : {
+
+    },
+    "Import Skins…" : {
+
+    },
+    "Items" : {
+
+    },
+    "Its folder, “%@”, is moved to the Trash." : {
+
+    },
+    "Last Image At" : {
+
+    },
+    "Launch at Login" : {
+
+    },
+    "Left" : {
+
+    },
+    "Level" : {
+
+    },
+    "Load" : {
+      "comment" : "Settings pane title."
+    },
+    "Lock the Window" : {
+
+    },
+    "Main Screen" : {
+
+    },
+    "Menu Bar" : {
+      "comment" : "Settings pane title."
+    },
+    "Minimize" : {
+      "comment" : "Main menu item."
+    },
+    "Move" : {
+
+    },
+    "Move To" : {
+
+    },
+    "Move the skin “%@” to the Trash?" : {
+
+    },
+    "Move to Trash" : {
+
+    },
+    "Move to Trash…" : {
+
+    },
+    "Moves the window by one point, or by ten points with the Option key. Keep the button pressed to go on moving." : {
+
+    },
+    "Normal Window" : {
+
+    },
+    "OK" : {
+
+    },
+    "Off" : {
+      "comment" : "A duration of 0 (no averaging, no minimum time…)."
+    },
+    "One for All Processors" : {
+
+    },
+    "One per Processor" : {
+
+    },
+    "Opacity" : {
+
+    },
+    "Open" : {
+
+    },
+    "Open Login Items Settings…" : {
+
+    },
+    "Open Settings…" : {
+
+    },
+    "Open the Skins Folder" : {
+
+    },
+    "P" : {
+      "comment" : "Short name of the performance cores of the CPU (shown next to their load)."
+    },
+    "Paste" : {
+      "comment" : "Main menu item."
+    },
+    "Percentage" : {
+
+    },
+    "Performance Cores" : {
+      "comment" : "Name of the performance cores of the CPU."
+    },
+    "Position" : {
+
+    },
+    "Processor %lld" : {
+      "comment" : "Name of one processor (in menus)."
+    },
+    "Quit CPUtil" : {
+      "comment" : "Main menu item.\nMenu item quitting the app (in the menu of the menu bar indicator)."
+    },
+    "Redo" : {
+      "comment" : "Main menu item."
+    },
+    "Right" : {
+
+    },
+    "Sample Every" : {
+
+    },
+    "Sample Half as Often on Battery" : {
+
+    },
+    "Screen with the Pointer" : {
+
+    },
+    "Select All" : {
+      "comment" : "Main menu item."
+    },
+    "Services" : {
+      "comment" : "Main menu item."
+    },
+    "Settings…" : {
+      "comment" : "Main menu item.\nMenu item opening the settings (in the menu of the menu bar indicator)."
+    },
+    "Show" : {
+
+    },
+    "Show All" : {
+      "comment" : "Main menu item."
+    },
+    "Show Dock Icon" : {
+
+    },
+    "Show Each Image for at Least" : {
+
+    },
+    "Show On" : {
+
+    },
+    "Show in Finder" : {
+
+    },
+    "Show in the Menu Bar" : {
+
+    },
+    "Show the Indicator Window" : {
+
+    },
+    "Show the Percentage" : {
+
+    },
+    "Show the Skin in the Dock Icon" : {
+
+    },
+    "Size" : {
+
+    },
+    "Skin" : {
+
+    },
+    "Skin and Percentage" : {
+
+    },
+    "Skins" : {
+      "comment" : "Settings pane title."
+    },
+    "Smoothing" : {
+
+    },
+    "Switch Instantly" : {
+
+    },
+    "The config file is invalid and is not used until it is fixed: %@" : {
+
+    },
+    "The default skin is part of the app." : {
+      "comment" : "Shown when the user tries to remove the default skin."
+    },
+    "The image “%@” cannot be read." : {
+      "comment" : "Error of a skin."
+    },
+    "The manifest.json file is invalid: %@" : {
+      "comment" : "Error of a skin."
+    },
+    "The range is divided evenly between the images of the skin. The temperature replaces the percentage, and indicators split per processor or per kind of core show a single temperature. The temperature is read with an undocumented macOS interface, which may stop working after a macOS update." : {
+
+    },
+    "The settings are saved in this file, which you can edit or symlink to your dotfiles. Changes made to it are applied immediately. The skins are in the skins folder next to it." : {
+
+    },
+    "The skin could not be imported." : {
+      "comment" : "Title of the error shown when a skin cannot be imported."
+    },
+    "The skin could not be removed." : {
+      "comment" : "Title of the error shown when a skin cannot be removed."
+    },
+    "The skin has no frames." : {
+      "comment" : "Error of a skin."
+    },
+    "The skin is larger than %lld points." : {
+      "comment" : "Error of a skin."
+    },
+    "The skin was made for a newer version of CPUtil (format version %lld)." : {
+      "comment" : "Error of a skin."
+    },
+    "There is no manifest.json file in the skin folder." : {
+      "comment" : "Error of a skin."
+    },
+    "To see what is behind the window." : {
+
+    },
+    "Top Left" : {
+
+    },
+    "Top Right" : {
+
+    },
+    "Treat a window maximized edge to edge like an app in full screen. Useful when the menu bar hides itself." : {
+
+    },
+    "Undo" : {
+      "comment" : "Main menu item."
+    },
+    "Up" : {
+
+    },
+    "Use Selected Skin" : {
+
+    },
+    "Use Skin" : {
+
+    },
+    "Welcome to CPUtil" : {
+
+    },
+    "Whether the indicators can show a blend of two images of the skin, to follow the load more closely. The previews show the effect." : {
+
+    },
+    "Window" : {
+      "comment" : "Main menu title.\nSettings pane title."
+    },
+    "Window Shadow" : {
+
+    },
+    "Without the Dock icon, you can open these settings by clicking the indicator window, from the menu of the menu bar indicator, or by opening CPUtil again from the Finder or Launchpad." : {
+
+    },
+    "Zoom" : {
+      "comment" : "Main menu item."
+    },
+    "–°" : {
+      "comment" : "Shown instead of the temperature when it cannot be read."
+    }
+  },
+  "version" : "1.0"
+}
