@@ -1,3 +1,5 @@
+<img alt="CPUtil icon" src="https://raw.githubusercontent.com/So-Cool/CPUtil/refs/heads/master/CPUtil/Assets.xcassets/AppIcon.appiconset/icon_512x512.png" width="124px" />
+
 # CPUtil
 
 CPUtil shows how busy / hot your Mac is with an animated skin:
@@ -8,6 +10,13 @@ for the efficiency and performance cores separately.
 
 Its settings live in a human-readable JSON file and its skins are
 plain folders (bundles) of images, so both can be kept in dotfiles.
+
+Skin examples are available in [So-Cool/CPUtil-skins][skins];
+the default is a nixie tube:
+
+| All-in-one | Efficiency Cores | Performance Cores |
+| :---: | :---: | :---: |
+| ![Nixie CPU](https://raw.githubusercontent.com/So-Cool/CPUtil-skins/refs/heads/master/gifs/nixie.gif) | ![Nixie E](https://raw.githubusercontent.com/So-Cool/CPUtil-skins/refs/heads/master/gifs/nixie-e.gif) | ![Nixie P](https://raw.githubusercontent.com/So-Cool/CPUtil-skins/refs/heads/master/gifs/nixie-p.gif) |
 
 > - [Installation](#installation)
 > - [Indicators](#indicators)
@@ -580,5 +589,6 @@ fix the project, then move the tag
 
 CPUtil is released under the [MIT License](LICENSE).
 
+[skins]: https://github.com/So-Cool/CPUtil-skins
 [release]: https://github.com/So-Cool/cputil/releases/latest
 [tap]: https://github.com/So-Cool/homebrew-tap
